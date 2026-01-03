@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://datviep1hy5th"]
+
+[ext_resource type="PackedScene" uid="uid://bca6by656o4gs" path="res://Player.tscn" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://n61o87hoo5vp" path="res://Door.tscn" id="2_uu6xs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uu6xs"]
+size = Vector2(436, 20)
+
+[node name="Main" type="Node2D"]
+
+[node name="Ground" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(330, 206)
+shape = SubResource("RectangleShape2D_uu6xs")
+
+[node name="ColorRect" type="ColorRect" parent="Ground"]
+offset_left = 114.0
+offset_top = 196.0
+offset_right = 546.0
+offset_bottom = 213.0
+
+[node name="Player" parent="." instance=ExtResource("1_glv2v")]
+
+[node name="Door" parent="." instance=ExtResource("2_uu6xs")]
+position = Vector2(507, 119)

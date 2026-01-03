@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://n61o87hoo5vp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xaln"]
+size = Vector2(69, 158)
+
+[node name="Door" type="Area2D" groups=["interactable"]]
+light_mask = 2
+visibility_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_6xaln")
+
+[node name="ColorRect" type="ColorRect" parent="." groups=["interactable"]]
+offset_left = -34.0
+offset_top = -83.0
+offset_right = 34.0
+offset_bottom = 73.0
+color = Color(0.72222656, 0.4456818, 1.92523e-07, 1)

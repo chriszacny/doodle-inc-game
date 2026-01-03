@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://bca6by656o4gs"]
+
+[ext_resource type="Script" uid="uid://cpfpwxrgogoor" path="res://scripts/player.gd" id="1_kpjcp"]
+[ext_resource type="Texture2D" uid="uid://dbrwybnvuic2o" path="res://assets/characters/char_idle.png" id="1_xhfnw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xhfnw"]
+radius = 19.0
+height = 132.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kpjcp"]
+size = Vector2(53, 164)
+
+[node name="Player" type="CharacterBody2D"]
+position = Vector2(224, 133)
+script = ExtResource("1_kpjcp")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+z_index = 10
+texture = ExtResource("1_xhfnw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_xhfnw")
+
+[node name="InteractArea" type="Area2D" parent="."]
+light_mask = 2
+visibility_layer = 2
+z_index = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_kpjcp")
+
+[connection signal="area_entered" from="InteractArea" to="." method="_on_interact_area_area_entered"]
+[connection signal="area_exited" from="InteractArea" to="." method="_on_interact_area_area_exited"]
