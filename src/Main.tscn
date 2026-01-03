@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://datviep1hy5th"]
+[gd_scene load_steps=8 format=3 uid="uid://datviep1hy5th"]
 
 [ext_resource type="PackedScene" uid="uid://bca6by656o4gs" path="res://Player.tscn" id="1_glv2v"]
 [ext_resource type="PackedScene" uid="uid://n61o87hoo5vp" path="res://Door.tscn" id="2_uu6xs"]
@@ -6,6 +6,15 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uu6xs"]
 size = Vector2(680, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r0du0"]
+size = Vector2(24, 428.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cm0pq"]
+size = Vector2(191, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fos0i"]
+size = Vector2(21, 426)
 
 [node name="Main" type="Node2D"]
 
@@ -25,3 +34,21 @@ position = Vector2(845, 397)
 position = Vector2(593.00006, 266.00003)
 scale = Vector2(0.5752961, 0.44880176)
 texture = ExtResource("3_r0du0")
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+position = Vector2(239, 272.625)
+shape = SubResource("RectangleShape2D_r0du0")
+
+[node name="Bed" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bed"]
+position = Vector2(397, 409)
+shape = SubResource("RectangleShape2D_cm0pq")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+position = Vector2(943.5, 275)
+shape = SubResource("RectangleShape2D_fos0i")
