@@ -4,7 +4,7 @@ extends CharacterBody2D
 @export var jump_velocity: float = -520.0
 @export var gravity: float = 1200.0
 
-@onready var sprite: Sprite2D = $Sprite
+@onready var sprite: Sprite2D = $Visual/Body
 
 @onready var interact_area: Area2D = $InteractArea
 var interact_target: Area2D = null
