@@ -29,7 +29,7 @@ func _physics_process(delta: float) -> void:
 
 	# Flip sprite based on direction (optional)
 	if dir != 0 and sprite:
-		sprite.flip_h = dir < 0
+		sprite.flip_h = dir > 0
 
 	move_and_slide()
 
