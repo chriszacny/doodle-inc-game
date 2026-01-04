@@ -39,14 +39,6 @@ z_index = 10
 [node name="Body" type="Sprite2D" parent="Visual"]
 texture = ExtResource("2_tdg3f")
 
-[node name="EarL" type="Sprite2D" parent="Visual"]
-position = Vector2(-10, -56)
-texture = ExtResource("5_wi0c6")
-
-[node name="EarR" type="Sprite2D" parent="Visual"]
-position = Vector2(5, -56)
-texture = ExtResource("6_hp6x6")
-
 [node name="HipL" type="Node2D" parent="Visual"]
 position = Vector2(-6, 47)
 
@@ -61,6 +53,22 @@ position = Vector2(5, 47)
 [node name="LegR" type="Sprite2D" parent="Visual/HipR"]
 position = Vector2(-5, 1)
 texture = ExtResource("4_5ncpa")
+centered = false
+
+[node name="AntJointL" type="Node2D" parent="Visual"]
+position = Vector2(-7, -47)
+
+[node name="AntL" type="Sprite2D" parent="Visual/AntJointL"]
+position = Vector2(-7, -16)
+texture = ExtResource("5_wi0c6")
+centered = false
+
+[node name="AntJointR" type="Node2D" parent="Visual"]
+position = Vector2(2, -47)
+
+[node name="AntR" type="Sprite2D" parent="Visual/AntJointR"]
+position = Vector2(-3, -17)
+texture = ExtResource("6_hp6x6")
 centered = false
 
 [connection signal="area_entered" from="InteractArea" to="." method="_on_interact_area_area_entered"]
