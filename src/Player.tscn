@@ -19,10 +19,12 @@ position = Vector2(224, 133)
 script = ExtResource("1_kpjcp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 position = Vector2(0, -10)
 shape = SubResource("CapsuleShape2D_xhfnw")
 
 [node name="InteractArea" type="Area2D" parent="."]
+visible = false
 light_mask = 2
 visibility_layer = 2
 z_index = 10
@@ -37,14 +39,6 @@ z_index = 10
 [node name="Body" type="Sprite2D" parent="Visual"]
 texture = ExtResource("2_tdg3f")
 
-[node name="LegL" type="Sprite2D" parent="Visual"]
-position = Vector2(-7, 53)
-texture = ExtResource("3_dtqjt")
-
-[node name="LegR" type="Sprite2D" parent="Visual"]
-position = Vector2(9, 53)
-texture = ExtResource("4_5ncpa")
-
 [node name="EarL" type="Sprite2D" parent="Visual"]
 position = Vector2(-10, -56)
 texture = ExtResource("5_wi0c6")
@@ -52,6 +46,22 @@ texture = ExtResource("5_wi0c6")
 [node name="EarR" type="Sprite2D" parent="Visual"]
 position = Vector2(5, -56)
 texture = ExtResource("6_hp6x6")
+
+[node name="HipL" type="Node2D" parent="Visual"]
+position = Vector2(-6, 47)
+
+[node name="LegL" type="Sprite2D" parent="Visual/HipL"]
+position = Vector2(-10, 1)
+texture = ExtResource("3_dtqjt")
+centered = false
+
+[node name="HipR" type="Node2D" parent="Visual"]
+position = Vector2(5, 47)
+
+[node name="LegR" type="Sprite2D" parent="Visual/HipR"]
+position = Vector2(-5, 1)
+texture = ExtResource("4_5ncpa")
+centered = false
 
 [connection signal="area_entered" from="InteractArea" to="." method="_on_interact_area_area_entered"]
 [connection signal="area_exited" from="InteractArea" to="." method="_on_interact_area_area_exited"]

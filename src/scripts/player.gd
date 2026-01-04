@@ -9,6 +9,16 @@ extends CharacterBody2D
 @onready var interact_area: Area2D = $InteractArea
 var interact_target: Area2D = null
 
+@export var walk_bob_amount := 2.0
+@export var walk_leg_swing_deg := 25.0
+@export var walk_speed := 10.0
+
+@onready var visual: Node2D = $Visual
+@onready var leg_l: Node2D = $Visual/HipL/LegL
+@onready var leg_r: Node2D = $Visual/HipR/LegR
+
+var walk_t := 0.0
+
 
 func _physics_process(delta: float) -> void:
 	# Apply gravity when not grounded
@@ -30,6 +40,21 @@ func _physics_process(delta: float) -> void:
 	# Flip sprite based on direction (optional)
 	if dir != 0 and sprite:
 		sprite.flip_h = dir > 0
+
+	var moving: bool = abs(velocity.x) > 1.0 and is_on_floor()
+
+	if moving:
+		walk_t += delta * walk_speed * (abs(velocity.x) / speed)
+		var swing := deg_to_rad(walk_leg_swing_deg) * sin(walk_t)
+		leg_l.rotation = swing
+		leg_r.rotation = -swing
+		visual.position.y = sin(walk_t * 2.0) * walk_bob_amount
+	else:
+		# ease back to idle pose
+		walk_t = 0.0
+		leg_l.rotation = lerp(leg_l.rotation, 0.0, 12.0 * delta)
+		leg_r.rotation = lerp(leg_r.rotation, 0.0, 12.0 * delta)
+		visual.position.y = lerp(visual.position.y, 0.0, 12.0 * delta)
 
 	move_and_slide()
 
