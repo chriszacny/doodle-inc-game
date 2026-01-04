@@ -87,7 +87,8 @@ func _physics_process(delta: float) -> void:
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact") and interact_target != null:
-		print("open")
+		if interact_target.has_method("interact"):
+			interact_target.interact()
 
 
 func _on_interact_area_area_entered(area: Area2D) -> void:

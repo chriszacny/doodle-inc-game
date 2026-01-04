@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://cj4pk6s5d0c8f"]
+
+[ext_resource type="PackedScene" uid="uid://n61o87hoo5vp" path="res://props/door.tscn" id="1_u0oqq"]
+[ext_resource type="Texture2D" uid="uid://n23l5whjdixk" path="res://assets/environments/home_base_exterior.png" id="2_fur3n"]
+[ext_resource type="Texture2D" uid="uid://cj2uj3y5yp1yp" path="res://assets/environments/background_mountains.jpg" id="3_fur3n"]
+[ext_resource type="Texture2D" uid="uid://dr2roge6rqn7m" path="res://assets/environments/apple_tree.png" id="4_k77dq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lkskw"]
+size = Vector2(956, 30)
+
+[node name="OverworldMountains" type="Node2D"]
+position = Vector2(-141, 484)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(627, 144)
+shape = SubResource("RectangleShape2D_lkskw")
+debug_color = Color(0.7906719, 0.42368317, 0.18639436, 0.41960785)
+
+[node name="SpawnDefault" type="Marker2D" parent="."]
+position = Vector2(490, 125)
+
+[node name="Door" parent="." instance=ExtResource("1_u0oqq")]
+position = Vector2(301, 61)
+target_scene = "uid://datviep1hy5th"
+target_spawn = "SpawnFromOverworld"
+
+[node name="SpawnFromHouse" type="Marker2D" parent="."]
+position = Vector2(337, 114)
+
+[node name="House" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(423.5, -150)
+scale = Vector2(0.58020836, 0.58958334)
+texture = ExtResource("2_fur3n")
+
+[node name="BackgroundMountains" type="Sprite2D" parent="."]
+position = Vector2(624, -247)
+texture = ExtResource("3_fur3n")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(902.00006, -71.00001)
+scale = Vector2(0.42291656, 0.44583336)
+texture = ExtResource("4_k77dq")

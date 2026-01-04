@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="src"
-run/main_scene="uid://datviep1hy5th"
+run/main_scene="uid://cdrpl1ylpfdj0"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
 [global_group]
 
 interactable=""
+game=""
 
 [input]
 

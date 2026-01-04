@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://n61o87hoo5vp"]
+[gd_scene load_steps=3 format=3 uid="uid://n61o87hoo5vp"]
+
+[ext_resource type="Script" uid="uid://che6buadxkqa5" path="res://scripts/door.gd" id="1_2pk4p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6xaln"]
 size = Vector2(94.5, 158)
@@ -7,6 +9,7 @@ size = Vector2(94.5, 158)
 light_mask = 2
 visibility_layer = 2
 z_index = 1
+script = ExtResource("1_2pk4p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(12.75, -4)
