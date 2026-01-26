@@ -14,7 +14,7 @@ height = 142.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kpjcp"]
 size = Vector2(53, 147)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" groups=["player"]]
 position = Vector2(224, 133)
 script = ExtResource("1_kpjcp")
 
@@ -70,6 +70,8 @@ position = Vector2(2, -47)
 position = Vector2(-3, -17)
 texture = ExtResource("6_hp6x6")
 centered = false
+
+[node name="Camera2D" type="Camera2D" parent="."]
 
 [connection signal="area_entered" from="InteractArea" to="." method="_on_interact_area_area_entered"]
 [connection signal="area_exited" from="InteractArea" to="." method="_on_interact_area_area_exited"]

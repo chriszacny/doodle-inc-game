@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://cj4pk6s5d0c8f"]
+[gd_scene load_steps=7 format=3 uid="uid://cj4pk6s5d0c8f"]
 
 [ext_resource type="PackedScene" uid="uid://n61o87hoo5vp" path="res://props/door.tscn" id="1_u0oqq"]
 [ext_resource type="Texture2D" uid="uid://n23l5whjdixk" path="res://assets/environments/home_base_exterior.png" id="2_fur3n"]
 [ext_resource type="Texture2D" uid="uid://cj2uj3y5yp1yp" path="res://assets/environments/background_mountains.jpg" id="3_fur3n"]
 [ext_resource type="Texture2D" uid="uid://dr2roge6rqn7m" path="res://assets/environments/apple_tree.png" id="4_k77dq"]
+[ext_resource type="PackedScene" uid="uid://c7eek5ckv0y2d" path="res://props/edgeTransition.tscn" id="5_sx5gi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lkskw"]
 size = Vector2(956, 30)
@@ -44,3 +45,7 @@ z_index = 2
 position = Vector2(902.00006, -71.00001)
 scale = Vector2(0.42291656, 0.44583336)
 texture = ExtResource("4_k77dq")
+
+[node name="RightEdgeTransition" parent="." instance=ExtResource("5_sx5gi")]
+position = Vector2(1068, -513)
+target_scene = "uid://duenv4e4j0jhj"

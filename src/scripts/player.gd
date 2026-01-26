@@ -29,8 +29,13 @@ var walk_t := 0.0
 @onready var ant_joint_l: Node2D = $Visual/AntJointL
 @onready var ant_joint_r: Node2D = $Visual/AntJointR
 
+@onready var cam: Camera2D = $Camera2D
+
 var ant_t := 0.0
 
+
+func _ready() -> void:
+	cam.make_current()
 
 func _physics_process(delta: float) -> void:
 	# Apply gravity when not grounded

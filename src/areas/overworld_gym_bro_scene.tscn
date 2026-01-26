@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3 uid="uid://duenv4e4j0jhj"]
+
+[ext_resource type="Texture2D" uid="uid://cj2uj3y5yp1yp" path="res://assets/environments/background_mountains.jpg" id="3_av2rj"]
+[ext_resource type="Texture2D" uid="uid://dr2roge6rqn7m" path="res://assets/environments/apple_tree.png" id="4_rlvab"]
+[ext_resource type="PackedScene" uid="uid://c7eek5ckv0y2d" path="res://props/edgeTransition.tscn" id="5_aqvog"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lkskw"]
+size = Vector2(956, 30)
+
+[node name="OverworldGymBroScene" type="Node2D"]
+position = Vector2(-141, 484)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(627, 144)
+shape = SubResource("RectangleShape2D_lkskw")
+debug_color = Color(0.7906719, 0.42368317, 0.18639436, 0.41960785)
+
+[node name="SpawnDefault" type="Marker2D" parent="."]
+position = Vector2(277, 119)
+
+[node name="BackgroundMountains" type="Sprite2D" parent="."]
+position = Vector2(624, -247)
+texture = ExtResource("3_av2rj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(902.00006, -71.00001)
+scale = Vector2(0.42291656, 0.44583336)
+texture = ExtResource("4_rlvab")
+
+[node name="LeftEdgeTransition" parent="." instance=ExtResource("5_aqvog")]
+position = Vector2(156, -507)
+target_scene = "uid://cj4pk6s5d0c8f"
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(516, -97)
+scale = Vector2(0.3858604, 0.49917093)
+texture = ExtResource("4_rlvab")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(303.99994, -113)
+scale = Vector2(0.35205117, 0.5294448)
+texture = ExtResource("4_rlvab")
